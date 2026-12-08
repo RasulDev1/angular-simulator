@@ -1,37 +1,43 @@
 export class Collection<T> {
-  private items: T[];
+  private items: T[] = [];
 
-  constructor(items: T[]) {
-    this.items = [...items];
+  constructor(elem: T[] = []) {
+    this.items = elem;
   }
 
-  getAll(): T[] {
-    return [...this.items];
+  getAllElem(): T[] {
+    return this.items;
   }
 
-  getItem(index: number): T | undefined {
-    return this.items[index];
+  getAnElem(i: number): T | undefined {
+    return this.items[i];
   }
 
-  clear(): void {
+  clearCollection(): void {
     this.items = [];
   }
 
-  removeItem(index: number): boolean {
-    if (!Number.isInteger(index) || index < 0 || index >= this.items.length) {
-      return false;
-    }
-
-    this.items.splice(index, 1);
-    return true;
+  deleteAnElem(i: number): void {
+    this.items.splice(i, 1);
   }
 
-  replaceItem(index: number, item: T): boolean {
-    if (!Number.isInteger(index) || index < 0 || index >= this.items.length) {
-      return false;
-    }
-
-    this.items[index] = item;
-    return true;
+  replaceAnElem(i: number, newElem: T): void {
+    this.items[i] = newElem;
   }
 }
+
+const clashRoyaleUnits = new Collection<string>([
+  'бандитка',
+  'ведьма',
+  'берсеркша',
+  'принцесса',
+  'императрица',
+]);
+
+const unitDamage = new Collection<number>([621, 216, 163, 269, 488]);
+
+console.log(clashRoyaleUnits.getAllElem());
+console.log(clashRoyaleUnits.getAnElem(1));
+
+console.log(unitDamage.getAllElem());
+console.log(unitDamage.getAnElem(2));
