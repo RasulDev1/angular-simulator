@@ -22,12 +22,12 @@ export class AppComponent {
     return color === Color.RED || color === Color.GREEN || color === Color.BLUE;
   }
 
-  lastVisitDate(): void {
+  saveLastVisitDate(): void {
     const lastTimeVisit: string = new Date().toLocaleString();
     localStorage.setItem('lastTimeVisit', lastTimeVisit);
   }
 
-  numberVisits(): void {
+  setNumberVisits(): void {
     const savedCount: string | null = localStorage.getItem('visitCount');
     const currentCount: number = Number(savedCount) + 1;
     localStorage.setItem('visitCount', String(currentCount));
