@@ -9,7 +9,7 @@ export class Collection<T> {
     return this.items;
   }
 
-  getAnElem(i: number): T | undefined {
+  getElem(i: number): T | undefined {
     return this.items[i];
   }
 
@@ -17,11 +17,11 @@ export class Collection<T> {
     this.items = [];
   }
 
-  deleteAnElem(i: number): void {
+  deleteElem(i: number): void {
     this.items.splice(i, 1);
   }
 
-  replaceAnElem(i: number, newElem: T): void {
+  replaceElem(i: number, newElem: T): void {
     this.items[i] = newElem;
   }
 }
