@@ -1,4 +1,10 @@
-<div class="hero-wrapper">
+@if (isLoading()) {
+  <!-- Экран загрузки на весь экран -->
+  <div class="loader-wrapper">
+    <div class="spinner"></div>
+  </div>
+} @else { 
+  <div class="hero-wrapper">
   <header class="header">
     <div class="container header-container">
       <div class="logo">
@@ -18,7 +24,26 @@
       </nav>
 
       <a href="#" class="header-btn">Консультация</a>
+
+        <div class="header-widgets">
+        <button type="button" class="toggle-btn" (click)="toggleWidget()">
+          {{ showTimer ? 'Показать кликер' : 'Показать дату' }}
+        </button>
+
+        @if (showTimer) {
+          <span class="header-timer">
+            {{ currentTime() | date:'dd.MM.yyyy HH:mm:ss' }}
+          </span>
+        } @else {
+          <div class="header-counter">
+            <button type="button" class="counter-btn" (click)="increment()">+</button>
+            <span class="counter-value">{{ count }}</span>
+            <button type="button" class="counter-btn" (click)="decrement()" [disabled]="count === 0">-</button>
+          </div>
+        }
+      </div>
     </div>
+
   </header>
 
   <section class="hero">
@@ -27,26 +52,81 @@
 
       <form class="search-form">
         <div class="form-group">
-          <select id="location" class="form-select">
-            <option value="">Локация для тура</option>
+          <select id="location" class="form-select" [(ngModel)]="selectedLocation" name="location">
+            <option value="" disabled selected>Локация для тура</option>
+            <option value="altai">Алтай</option>
+            <option value="china">Китай</option>
+            <option value="chatay">Шатай</option>
           </select>
           <label for="location" class="form-label">выберите из списка</label>
         </div>
 
         <div class="form-group">
-          <input type="date" id="date" class="form-input" required />
+          <input type="date" id="date" class="form-input" required [(ngModel)]="tourDate" name="date"/>
           <label for="date" class="form-label">укажите дату</label>
         </div>
 
         <div class="form-group">
-          <select id="parts" class="form-select">
-            <option value="">Участники</option>
+          <select id="parts" class="form-select" [(ngModel)]="participants" name="party">
+            <option value="" disabled selected>Участники</option>
+            <option value="solo">1</option>
+            <option value="3 people">3</option>
+            <option value="5 people">5</option>
           </select>
           <label for="parts" class="form-label">выберите из списка</label>
         </div>
 
         <button type="submit" class="search-btn">Найти программу</button>
       </form>
+    <div class="live-input-box">
+      <input 
+        type="text" 
+        class="live-input" 
+        [(ngModel)]="liveText" 
+        placeholder="Введите текст..." 
+      />
+      <span class="live-output">{{ liveText }}</span>
+    </div>
+
     </div>
   </section>
 </div>
+
+<section class="second_block">
+  <div class="first_container">
+    <div class="double_collage">
+      <img class="collage_first" src="images/forest.jpg" alt="forest" />
+      <img class="collage_second" src="images/mountain.jpg" alt="mountain" />
+    </div>
+    <div class = "text_block"> 
+      <p class="text_block_subtitle">о нашем походе</p>
+      <h2 class="text_block_title">Исследуйте все горные массивы мира вместе с нами</h2>
+      <p class="text_block_description">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его поисками в классической латинской литературе.</p>
+      <p class="text_with_background">Программа тура</p>
+    </div>
+  </div>
+</section>
+
+<section class="third_block">
+  <div class="third_text_block">
+    <p class="text_block_subtitle">наше предложение</p>
+    <h2 class="text_block_title">Лучшие программы для тебя</h2>
+    <p class="text_block_description">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его поисками в классической латинской литературе.</p>
+    <ul>
+      @for (item of features; track item.id) {
+        <li class="mini_text_blocks hover-card">
+          <img class="mini_text_blocks_icon" [src]="item.icon" [alt]="item.alt" />
+          <h3 class="text_title">{{ item.title }}</h3>
+          <p class="text_description">{{ item.description }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+  <div class="third_image_block">
+    <img class="collage_photo" src="images/collage one.jpg" alt="photo collage one" />
+    <img class="collage_photo" src="images/collage two.jpg" alt="photo collage two" />
+    <img class="collage_photo" src="images/collage three.jpg" alt="photo collage three" />
+    <img class="collage_photo" src="images/collage four.jpg" alt="photo collage four" />
+  </div>
+</section>  
+}

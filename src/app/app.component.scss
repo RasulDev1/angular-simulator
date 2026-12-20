@@ -75,8 +75,8 @@
   gap: 8px;
 }
 
-.form-select,
-.form-input {
+.form-input,
+.form-select {
   width: 270px;
   height: 52px;
   background-color: transparent;
@@ -93,7 +93,15 @@
   background-image: url('/images/select-icon.svg');
   background-repeat: no-repeat;
   background-position: right 16px center;
+  cursor: pointer;
 }
+
+
+.form-select option {
+  color: #18121e;
+  background-color: #fdfdfd;
+}
+
 
 .form-label {
   font-size: 14px;
@@ -110,4 +118,360 @@
   border-radius: 4px;
   width: 213px;
   height: 52px;
+}
+
+.second_block {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  height: 726px;
+}
+
+.first_container {
+  display: flex;
+  width: 1180px;
+  height: 526px;
+  gap: 120px;
+}
+
+.double_collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 480px;
+  height: 526px;
+}
+
+.text_block {
+  width: 580px;
+  height: 398px;
+  margin-right: 120px;
+}
+
+.collage_first {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: end;
+  align-self: end;
+  width: 350px;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  z-index: 2;
+  border-radius: 22px; 
+}
+
+.collage_second {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: start;
+  width: 350px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 22px; 
+}
+
+.text_block_subtitle {
+  font-size:24px;
+  color:#F2BE22;
+  margin-bottom:8px;
+}
+
+.text_block_title {
+  font-size: 32px;
+  color:#18121E;
+  margin-bottom:40px;
+}
+
+.text_block_description {
+  font-size:18px;
+  color:#18121E;
+  margin-bottom:40px;
+}
+
+.text_with_background {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 52px;
+  width: 200px;
+  background-color: #1A3E3E;
+  color:#FDFDFD;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+.third_block {
+  position: relative;
+  background-color: #F3F5F4;
+  height: 771px;
+  width: 100%;
+}
+
+.third_image_block {
+  position: absolute;
+  right: 370px;
+  top: 141px;
+  display: grid;
+  grid-template-columns: repeat(2, 250px);
+  grid-template-rows: repeat(2, 250px);
+  gap: 10px;
+  width: 510px;
+  height: 510px;
+}
+
+.collage_photo {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.third_text_block {
+  position: absolute;
+  left: 370px;
+  top: 100px;
+  width: 580px;
+  height: 591px;
+}
+
+.collage_photo:nth-child(1) {
+  border-radius: 0 50px 0 50px;
+}
+
+.collage_photo:nth-child(2) {
+  border-radius: 50px 0 50px 0;
+}
+
+.collage_photo:nth-child(3) {
+  border-radius: 50px 0 50px 0;
+}
+
+.collage_photo:nth-child(4) {
+  border-radius: 0 50px 0 50px;
+}
+
+.mini_text_blocks {
+  list-style: none;
+  margin-bottom: 40px;
+}
+
+.text_title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 18px;
+  color:#18121E;
+  margin-bottom: 4px;
+}
+
+.text_description {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  font-size: 14px;
+  color:#18121E;
+}
+
+.mini_text_list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mini_text_blocks_icon {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 50px;
+  height: 50px;
+  display: block;
+  margin: 7px 0;
+}
+
+.mini_text_blocks {
+  width: 580px;
+  height: 64px;
+  display: grid;
+  grid-template-columns: auto 1fr; /* 1-я колонка под иконку, 2-я под текст */
+  column-gap: 16px;                /* Небольшой отступ от иконки до текста (можно поставить 12px) */
+  row-gap: 4px;                    /* Маленький зазор между заголовком h3 и описанием p */
+  align-items: center;             
+}
+
+.header-timer {
+  color: #fdfdfd;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums; /* Фиксирует ширину цифр, чтобы текст не дёргался */
+}
+
+
+
+.counter-btn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid #fdfdfd;
+  background-color: transparent;
+  color: #fdfdfd;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.counter-btn:hover:not(:disabled) {
+  background-color: #fdfdfd;
+  color: #1a3e3e;
+}
+
+.counter-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.counter-value {
+  color: #fdfdfd;
+  font-size: 18px;
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+}
+
+.header-counter {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-widgets {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0; /* Запрещает шапке сжимать этот блок */
+}
+
+.toggle-btn {
+  width: 90px; /* Фиксированная ширина — кнопка не меняет размер при смене текста */
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid #FDFDFD;
+  background-color: transparent;
+  color: #1A3E3E;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-btn:hover {
+  background-color: #FDFDFD;
+  color: #18121e;
+}
+
+.widget-slot {
+  width: 155px; 
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.header-timer {
+  color: #fdfdfd;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.header-counter {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+
+.toggle-btn:hover {
+  background-color: #FDFDFD;
+  color: #18121e;
+}
+
+.live-input-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.live-input {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid #e1e3e4;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fdfdfd;
+  font-size: 15px;
+  outline: none;
+}
+
+.live-input::placeholder {
+  color: rgba(253, 253, 253, 0.7);
+}
+
+.live-output {
+  color: #FF0000; 
+  font-size: 16px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+
+.third_text_block ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mini_text_blocks {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  row-gap: 4px;
+  align-items: center;
+
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+
+.hover-card {
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.hover-card:hover {
+  background-color: #1A3E3E;
+  border-color: #F2BE22;
+  transform: scale(1.02);
+}
+
+.hover-card:hover h3,
+.hover-card:hover p {
+  color: #FDFDFD;
 }
